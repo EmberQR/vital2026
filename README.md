@@ -1,14 +1,14 @@
 # VITAL: Visual-Implicit Thinking with Aligned Latents
 
-Official implementation of *"VITAL: Visual-Semantic Dual Supervision for Enhanced and Interpretable Latent Reasoning in Medical VLMs"*.
+Official implementation of *"VITAL: Visual-Semantic Dual Supervision for Enhanced and Interpretable Latent Reasoning in Medical MLLMs"*.
 
 ## Overview
 
-VITAL addresses the **visual disconnection** problem in medical Vision-Language Models (VLMs) by performing continuous reasoning in latent space with dual-decoder supervision. Instead of relying on explicit Chain-of-Thought (CoT) text that suffers from information-lossy compression, VITAL introduces:
+VITAL addresses the **visual disconnection** problem in medical Multimodal Large Language Models (MLLMs) by performing continuous reasoning in latent space with dual-decoder supervision. Instead of relying on explicit Chain-of-Thought (CoT) text that suffers from information-lossy compression, VITAL introduces:
 
-- **Latent Reasoning**: CODI-style iterative forward pass generating K latent tokens with causal dependencies
-- **Text Reconstruction Loss**: An auxiliary text decoder supervises latent tokens to encode valid reasoning logic
-- **Visual Reconstruction Loss**: A visual projector maps latent tokens to ROI features, grounding reasoning in visual evidence
+- **Latent Reasoning**. Iterative forward pass generating K latent tokens with causal dependencies
+- **Text Reconstruction Loss**. An auxiliary text decoder supervises latent tokens to encode valid reasoning logic
+- **Visual Reconstruction Loss**. A visual projector maps latent tokens to ROI features, grounding reasoning in visual evidence
 
 ## Architecture
 ![Architecture](./assets/vital.png)
@@ -108,9 +108,8 @@ answer = engine.generate(
 
 ```bibtex
 @inproceedings{vital2026,
-    title={VITAL: Visual-Semantic Dual Supervision for Enhanced and Interpretable Latent Reasoning in Medical VLMs},
+    title={VITAL: Visual-Semantic Dual Supervision for Enhanced and Interpretable Latent Reasoning in Medical MLLMs},
     author={Anonymous},
-    booktitle={EMNLP},
     year={2026}
 }
 ```
