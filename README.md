@@ -44,6 +44,82 @@ pip install -r requirements.txt
 
 ## Data Preparation
 
+### BiomedParse Question and Text-CoT Generation
+
+> This code is designed for the BiomedParse dataset and may require appropriate modifications for other datasets.
+
+The scripts in `dataset/` provide a three-stage pipeline for generating questions, teacher-guided images, and text reasoning supervision:
+
+1. `prepare_biomedparse_questions.py` generates diverse medical visual questions from the original captions.
+2. `create_biomedparse_teacher_images.py` combines the original images with their corresponding masks to create teacher-guided images.
+3. `generate_biomedparse_text_cot.py` uses an OpenAI-compatible multimodal model to generate the final answers and text reasoning chains.
+
+The expected BiomedParse directory structure is:
+
+```text
+/path/to/biomedparse/
+├── img/
+├── img_mask/
+└── train.json
+```
+
+#### Step 1: Generate Questions
+
+```bash
+python dataset/prepare_biomedparse_questions.py \
+    --input_json /path/to/biomedparse/train.json \
+    --output_json /path/to/biomedparse/biomedparse_questions.json
+```
+
+The generated JSON includes the student-visible question, question type, target name, and target type for each sample.
+
+#### Step 2: Create Teacher-Guided Images
+
+```bash
+python dataset/create_biomedparse_teacher_images.py \
+    --dataset_root /path/to/biomedparse \
+    --input_json /path/to/biomedparse/biomedparse_questions.json
+```
+
+By default, the generated images and manifest are saved to:
+
+```text
+/path/to/biomedparse/teacher_images/
+├── *_overlay.png
+└── manifest.json
+```
+
+These teacher-guided images are used only during text-reasoning supervision generation. The student model is still trained with the original unannotated images.
+
+#### Step 3: Generate Text Reasoning Supervision
+
+Configure an OpenAI-compatible multimodal API:
+
+```bash
+export OPENAI_API_KEY=your_api_key
+export OPENAI_BASE_URL=your_base_url
+```
+
+Then run:
+
+```bash
+python dataset/generate_biomedparse_text_cot.py \
+    --input_json /path/to/biomedparse/biomedparse_questions.json \
+    --overlay_dir /path/to/biomedparse/teacher_images \
+    --manifest /path/to/biomedparse/teacher_images/manifest.json \
+    --output_json /path/to/biomedparse/biomedparse_text_cot.json \
+    --model your_model_name
+```
+
+The resulting JSON preserves the original sample information and fills the following fields:
+
+* `conversations[1]["value"]`: latent-token placeholders followed by the final answer
+* `latent_steps`: number of reasoning steps
+* `text_reasoning_chain`: generated text supervision for the latent reasoning steps
+
+The final `biomedparse_text_cot.json` can subsequently be used for ROI feature extraction and VITAL training.
+
+
 ### ROI Feature Extraction
 
 Before training, extract visual ROI features from medical images using a SigLIP-based vision encoder:
