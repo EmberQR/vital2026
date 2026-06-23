@@ -1,0 +1,48 @@
+model:
+  base_model_path: "Qwen/Qwen3-VL-8B-Instruct"
+  decoder_path: "Qwen/Qwen3-1.7B"
+  latent_token_id: 151600
+  hidden_size: 4096
+  vision_dim: 1152
+
+lora:
+  r: 64
+  alpha: 128
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+loss:
+  lambda_text: 1.0
+  lambda_visual: 0.1
+
+training:
+  per_device_train_batch_size: 3
+  gradient_accumulation_steps: 4
+  learning_rate: 2.0e-5
+  warmup_ratio: 0.05
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  bf16: true
+  max_explain_len: 128
+
+curriculum:
+  phase1:
+    epochs: 5
+    max_latent_steps: 1
+  phase2:
+    epochs: 5
+    max_latent_steps: 2
+  phase3:
+    epochs: 10
+    max_latent_steps: null
+
+inference:
+  max_new_tokens: 256
+  latent_steps: 2
