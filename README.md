@@ -33,11 +33,44 @@ pip install -r requirements.txt
 ├── inference/
 │   ├── generate.py             # Inference with latent reasoning
 │   └── constrained_decode.py   # Constrained decoding utilities
+├── dataset/
+│   ├── roi_feature.py          # ROI feature extraction script
+│   └── example.json            # Example data format
 ├── configs/
 │   └── default.yaml            # Default training/inference config
 ├── requirements.txt
 └── README.md
 ```
+
+## Data Preparation
+
+### ROI Feature Extraction
+
+Before training, extract visual ROI features from medical images using a SigLIP-based vision encoder:
+
+```bash
+python dataset/roi_feature.py \
+    --model_path /path/to/MedSigLIP \
+    --data_json dataset/example.json \
+    --image_dir /path/to/images \
+    --mask_dir /path/to/binary_masks \
+    --output_dir /path/to/roi_features \
+    --gpu 0
+```
+
+This script:
+1. Loads a SigLIP vision encoder and processes each image
+2. Uses an **adaptive strategy**: tight-crop for small lesions, full-image for large ones
+3. Extracts L2-normalized ROI features (1152-dim) and top-K patch features
+4. Saves per-sample `.pt` files and updates `visual_feature_path` in the JSON
+
+The extraction supports **resumption** — existing `.pt` files are automatically skipped.
+
+Each `.pt` file contains:
+- `roi_feature`: [1152] L2-normalized ROI representation
+- `top_k_features`: [K, 1152] top-K most relevant patch features
+- `method`: "fullimg" or "crop" (which strategy was used)
+- `mask_ratio`: fraction of image covered by the lesion mask
 
 ## Training
 

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "sample_001",
+    "image_path": "images/sample_001.png",
+    "conversations": [
+      {"from": "user", "value": "<image>\nIs there an enlarged cardiac silhouette suggesting cardiomegaly?"},
+      {"from": "assistant", "value": "<latent>Yes, the cardiac silhouette is significantly enlarged with a cardiothoracic ratio exceeding 0.5, consistent with cardiomegaly."}
+    ],
+    "latent_steps": 1,
+    "text_reasoning_chain": ["The cardiac silhouette appears widened. Measuring the cardiothoracic ratio shows it exceeds 0.5, which is the standard threshold for cardiomegaly."],
+    "split": "train",
+    "visual_feature_path": ""
+  },
+  {
+    "id": "sample_002",
+    "image_path": "images/sample_002.png",
+    "conversations": [
+      {"from": "user", "value": "<image>\nDescribe any abnormalities in the lung fields."},
+      {"from": "assistant", "value": "<latent><latent>There is a focal opacity in the right lower lobe, likely representing consolidation or a mass lesion requiring further evaluation."}
+    ],
+    "latent_steps": 2,
+    "text_reasoning_chain": [
+      "Examining the right lung field reveals a focal area of increased opacity in the lower lobe region.",
+      "The opacity has irregular borders and is not consistent with a simple effusion, suggesting consolidation or a possible mass."
+    ],
+    "split": "train",
+    "visual_feature_path": ""
+  }
+]
