@@ -23,21 +23,24 @@ pip install -r requirements.txt
 
 ```
 ├── model/
-│   ├── vital_model.py          # Main model class (VITALGenerator)
-│   └── visual_projector.py     # Visual Projector module
+│   ├── vital_model.py                         # Main model class (VITALGenerator)
+│   └── visual_projector.py                    # Visual Projector module
 ├── train/
-│   ├── trainer.py              # Custom Trainer with per-component loss logging
-│   ├── dataset.py              # Dataset and DataCollator
-│   ├── curriculum.py           # Curriculum learning orchestrator
-│   └── run_train.sh            # Training launch script
+│   ├── trainer.py                             # Custom Trainer with per-component loss logging
+│   ├── dataset.py                             # Dataset and DataCollator
+│   ├── curriculum.py                          # Curriculum learning orchestrator
+│   └── run_train.sh                           # Training launch script
 ├── inference/
-│   ├── generate.py             # Inference with latent reasoning
-│   └── constrained_decode.py   # Constrained decoding utilities
+│   ├── generate.py                            # Inference with latent reasoning
+│   └── constrained_decode.py                  # Constrained decoding utilities
 ├── dataset/
-│   ├── roi_feature.py          # ROI feature extraction script
-│   └── example.json            # Example data format
+│   ├── prepare_biomedparse_questions.py       # BiomedParse question generation
+│   ├── create_biomedparse_teacher_images.py   # Teacher-guided image generation
+│   ├── generate_biomedparse_text_cot.py       # Text reasoning supervision generation
+│   ├── roi_feature.py                         # ROI feature extraction script
+│   └── example.json                           # Example data format
 ├── configs/
-│   └── default.yaml            # Default training/inference config
+│   └── default.yaml                           # Default training/inference config
 ├── requirements.txt
 └── README.md
 ```
