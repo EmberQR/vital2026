@@ -33,6 +33,10 @@ pip install -r requirements.txt
 ├── inference/
 │   ├── generate.py                            # Inference with latent reasoning
 │   └── constrained_decode.py                  # Constrained decoding utilities
+├── decoder/
+│   ├── decode_text.py                         # Decode latent → text reasoning
+│   ├── decode_visual.py                       # Decode latent → ROI heatmaps
+│   └── interpret.py                           # CLI tool for latent interpretation
 ├── dataset/
 │   ├── prepare_biomedparse_questions.py       # BiomedParse question generation
 │   ├── create_biomedparse_teacher_images.py   # Teacher-guided image generation
@@ -94,6 +98,8 @@ By default, the generated images and manifest are saved to:
 
 These teacher-guided images are used only during text-reasoning supervision generation. The student model is still trained with the original unannotated images.
 
+![Teacher Guided Image Example](./assets/teacher_stu.png)
+
 #### Step 3: Generate Text Reasoning Supervision
 
 Configure an OpenAI-compatible multimodal API:
@@ -143,7 +149,7 @@ This script:
 3. Extracts L2-normalized ROI features (1152-dim) and top-K patch features
 4. Saves per-sample `.pt` files and updates `visual_feature_path` in the JSON
 
-The extraction supports **resumption** — existing `.pt` files are automatically skipped.
+The extraction supports **resumption**: existing `.pt` files are automatically skipped.
 
 Each `.pt` file contains:
 - `roi_feature`: [1152] L2-normalized ROI representation
@@ -203,6 +209,67 @@ answer = engine.generate(
     question="Is there cardiomegaly?",
     latent_steps=2,
 )
+```
+
+## Interpreting Latent Reasoning
+
+VITAL's latent tokens encode implicit reasoning that can be decoded back into human-interpretable forms through two channels.
+
+![Interpretation Example](./assets/decode.png)
+
+### Text Decoding
+
+The auxiliary text decoder translates latent hidden states back into natural language reasoning:
+
+```python
+from decoder import decode_latent_to_text
+
+texts = decode_latent_to_text(model, latent_hidden_states, tokenizer)
+# texts = ["The cardiac silhouette appears enlarged...", "Measuring the ratio..."]
+```
+
+### Visual Decoding
+
+The visual projector maps latent states to vision feature space, revealing which image regions the model attends to:
+
+```python
+from decoder import decode_latent_to_heatmap
+
+heatmaps, features = decode_latent_to_heatmap(
+    model, latent_hidden_states, image,
+    vision_encoder_path="/path/to/MedSigLIP",
+    save_dir="./heatmaps",
+)
+```
+
+This produces per-step cosine similarity heatmaps and top-K attention maps overlaid on the original image.
+
+### CLI Tool
+
+A complete interpretation pipeline is available as a command-line tool:
+
+```bash
+python -m decoder.interpret \
+    --base_model /path/to/Qwen3-VL-8B \
+    --checkpoint /path/to/vital_final \
+    --vision_encoder /path/to/MedSigLIP \
+    --image /path/to/xray.png \
+    --question "Is there cardiomegaly?" \
+    --latent_steps 2 \
+    --output_dir ./interpretation_output \
+    --gpu 0
+```
+
+Output structure:
+```
+interpretation_output/
+├── interpretation.json       # Decoded texts + metadata
+└── heatmaps/
+    ├── similarity_step1.png  # Cosine similarity overlay (step 1)
+    ├── similarity_step2.png  # Cosine similarity overlay (step 2)
+    ├── similarity_average.png
+    ├── topk_step1.png        # Top-K attention overlay (step 1)
+    └── topk_step2.png        # Top-K attention overlay (step 2)
 ```
 
 ## Key Hyperparameters
