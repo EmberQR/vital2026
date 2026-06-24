@@ -4,11 +4,13 @@ Official implementation of *"VITAL: Visual-Semantic Dual Supervision for Enhance
 
 ## Overview
 
-VITAL addresses the **visual disconnection** problem in medical Multimodal Large Language Models (MLLMs) by performing continuous reasoning in latent space with dual-decoder supervision. Instead of relying on explicit Chain-of-Thought (CoT) text that suffers from information-lossy compression, VITAL introduces:
+Latent reasoning enables models to reason over continuous hidden states rather than explicit tokens, avoiding the language bottleneck and inference overhead of chain-of-thought for medical VQA. However, existing methods suffer from modality collapse, insufficient visual supervision, and train/inference mismatch. Moreover, their opaque latent states offer no interpretability, which is critical in clinical applications.
 
-- **Latent Reasoning**. Iterative forward pass generating K latent tokens with causal dependencies
-- **Text Reconstruction Loss**. An auxiliary text decoder supervises latent tokens to encode valid reasoning logic
-- **Visual Reconstruction Loss**. A visual projector maps latent tokens to ROI features, grounding reasoning in visual evidence
+**VITAL** is a latent-space reasoning framework for medical MLLMs with visual-semantic dual supervision:
+
+- **Auxiliary Text Decoder**. Reconstructs reasoning chains from latent states, ensuring they encode valid diagnostic logic.
+- **Visual Projector**. Regresses ROI features from a frozen, independent medical vision encoder, grounding latent states in visual evidence.
+- **Zero-overhead Interpretability**. Both modules are discarded at inference with zero overhead, yet can be re-attached post-hoc for dual interpretability, providing textual and visual explanations of the reasoning process without sacrificing efficiency.
 
 ## Architecture
 ![Architecture](./assets/vital.png)
@@ -169,7 +171,7 @@ Each training sample should be a JSON object:
     "image_path": "/path/to/image.png",
     "conversations": [
         {"from": "user", "value": "<image>\nIs there a lesion in the left lung?"},
-        {"from": "assistant", "value": "<latent>Yes, there is a ..."}
+        {"from": "assistant", "value": "<latent><latent>Yes, there is a ..."}
     ],
     "latent_steps": 2,
     "text_reasoning_chain": ["Step 1 reasoning text", "Step 2 reasoning text"],
