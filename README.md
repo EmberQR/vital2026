@@ -6,6 +6,9 @@
 
 Official implementation of *"VITAL: Visual-Semantic Dual Supervision for Enhanced and Interpretable Latent Reasoning in Medical MLLMs"*.
 
+- **Authors**: Qiaoru Li, Shaotian Liang, Jintao Chen, Haoran Sun, Yuxiang Cai, Jianwei Yin, Yankai Jiang
+- **Institutions**: Zhejiang University; Shanghai AI Laboratory; Tencent
+
 ## News
 
 - **2026-08-21:** 🎉 VITAL was accepted to the **Main Conference of EMNLP 2026**!
