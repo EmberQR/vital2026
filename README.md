@@ -298,8 +298,10 @@ interpretation_output/
 ```bibtex
 @inproceedings{vital2026,
     title={VITAL: Visual-Semantic Dual Supervision for Enhanced and Interpretable Latent Reasoning in Medical MLLMs},
-    author={Anonymous},
-    year={2026}
+    author={Li, Qiaoru and Liang, Shaotian and Chen, Jintao and Sun, Haoran and Cai, Yuxiang and Yin, Jianwei and Jiang, Yankai},
+    booktitle={Proceedings of The 2026 Conference on Empirical Methods in Natural Language Processing (EMNLP 2026)},
+    year={2026},
+    publisher={Association for Computational Linguistics}
 }
 ```
 
