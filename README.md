@@ -1,4 +1,4 @@
-# [EMNLP 2026 Main] VITAL: Visual-Implicit Thinking with Aligned Latents
+# [EMNLP 2026 Oral] VITAL: Visual-Implicit Thinking with Aligned Latents
 
 <p align="center">
   <a href="https://arxiv.org/abs/2605.28422"><img src="https://img.shields.io/badge/arXiv-2605.28422-b31b1b.svg" alt="arXiv"></a>
@@ -11,6 +11,7 @@ Official implementation of *"VITAL: Visual-Semantic Dual Supervision for Enhance
 
 ## News
 
+- **2026-09-25:** 🎉 VITAL was accepted as an **Oral Presentation** of EMNLP 2026!
 - **2026-08-21:** 🎉 VITAL was accepted to the **Main Conference of EMNLP 2026**!
 
 ## Overview
