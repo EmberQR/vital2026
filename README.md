@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="https://arxiv.org/abs/2605.28422"><img src="https://img.shields.io/badge/arXiv-2605.28422-b31b1b.svg" alt="arXiv"></a>
+  <a href="https://aclanthology.org/2026.emnlp-main.97/"><img src="https://img.shields.io/badge/ACL%20Anthology-EMNLP%202026-005a9c.svg" alt="ACL Anthology"></a>
 </p>
 
 Official implementation of *"VITAL: Visual-Semantic Dual Supervision for Enhanced and Interpretable Latent Reasoning in Medical MLLMs"*.
