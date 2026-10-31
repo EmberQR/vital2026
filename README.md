@@ -301,12 +301,29 @@ interpretation_output/
 ## Citation
 
 ```bibtex
-@inproceedings{vital2026,
-    title={VITAL: Visual-Semantic Dual Supervision for Enhanced and Interpretable Latent Reasoning in Medical MLLMs},
-    author={Li, Qiaoru and Liang, Shaotian and Chen, Jintao and Sun, Haoran and Cai, Yuxiang and Yin, Jianwei and Jiang, Yankai},
-    booktitle={Proceedings of The 2026 Conference on Empirical Methods in Natural Language Processing (EMNLP 2026)},
-    year={2026},
-    publisher={Association for Computational Linguistics}
+@inproceedings{li-etal-2026-vital,
+    title = "{VITAL}: Visual-Semantic Dual Supervision for Enhanced and Interpretable Latent Reasoning in Medical {MLLM}s",
+    author = "Li, Qiaoru  and
+      Liang, Shaotian  and
+      Chen, Jintao  and
+      Sun, Haoran  and
+      Cai, Yuxiang  and
+      Yin, Jianwei  and
+      Jiang, Yankai",
+    editor = "Lee, Hung-Yi  and
+      Dev, Sunipa  and
+      Li, Jessy  and
+      Elliott, Desmond",
+    booktitle = "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing",
+    month = oct,
+    year = "2026",
+    address = "Budapest, Hungary",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.emnlp-main.97/",
+    doi = "10.18653/2026.emnlp-main.97",
+    pages = "2267--2294",
+    ISBN = "979-8-89176-459-0",
+    abstract = "Latent reasoning enables reasoning over continuous hidden states rather than explicit tokens, avoiding the language bottleneck and inference overhead of chain-of-thought for medical VQA. However, existing methods suffer from modality collapse, insufficient visual supervision, and train-inference mismatch. Moreover, their opaque latent states offer no interpretability, which is critical in clinical applications. We propose VITAL, a latent-space reasoning framework for medical MLLMs with visual-semantic dual supervision: an auxiliary text decoder reconstructs reasoning chains from latent states, while a visual projector regresses ROI features from a frozen, independent medical vision encoder. Both modules are discarded at inference with zero overhead, yet can be re-attached post-hoc for dual interpretability, providing textual and visual explanations of the reasoning process without sacrificing efficiency. We construct a 61K dataset spanning 9 imaging modalities, exceeding prior medical visual latent reasoning datasets by an order of magnitude. Experiments on 7 benchmarks show that VITAL consistently and substantially outperforms the backbone, all latent reasoning baselines, and medical MLLMs trained on far larger data, achieving state-of-the-art results competitive with trillion-parameter proprietary models."
 }
 ```
 
